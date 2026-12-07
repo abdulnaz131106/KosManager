@@ -1,0 +1,643 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;450;500;550;600;650;700;750;800&display=swap");
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* KOSMANAGER-DESIGN-TOKENS */
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-kos-hijau: #145B46;
+    --color-kos-hijau-gelap: #103F34;
+    --color-kos-hijau-muda: #E9F4ED;
+
+    --color-kos-teks: #25342D;
+    --color-kos-teks-sekunder: #657167;
+
+    --color-kos-latar: #F7F8F5;
+    --color-kos-putih: #FFFFFF;
+    --color-kos-garis: #E8EAE6;
+
+    --color-kos-emas: #C69B52;
+    --color-kos-peringatan: #956018;
+}
+
+@layer base {
+    html {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    button,
+    select,
+    [role="button"] {
+        cursor: pointer;
+    }
+
+    :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+        outline: 2px solid #145B46;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+/* KOSMANAGER-SCROLL-ANIMATION */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+.animasi-muncul {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+        opacity 700ms cubic-bezier(.2,.7,.2,1),
+        transform 700ms cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--jeda-animasi, 0ms);
+    will-change: opacity, transform;
+}
+
+.animasi-muncul.animasi-terlihat {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animasi-kartu {
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.animasi-kartu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(20, 91, 70, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animasi-muncul,
+    .animasi-muncul.animasi-terlihat,
+    .animasi-kartu,
+    .animasi-kartu:hover {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        animation: none;
+        will-change: auto;
+    }
+}
+/* =========================================
+   KOSMANAGER-NAVBAR-COMPACT-ONLY
+   Khusus navbar halaman publik
+   ========================================= */
+
+body:has(#beranda) header:first-of-type {
+    height: 82px !important;
+    min-height: 82px !important;
+    max-height: 82px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+body:has(#beranda) header:first-of-type > div {
+    height: 82px !important;
+    min-height: 82px !important;
+    max-height: 82px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+body:has(#beranda) header:first-of-type nav {
+    height: 82px !important;
+    min-height: 82px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+body:has(#beranda) header:first-of-type nav > div {
+    height: 82px !important;
+    min-height: 82px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+body:has(#beranda) header:first-of-type img,
+body:has(#beranda) header:first-of-type svg {
+    max-height: 52px;
+}
+
+@media (max-width: 768px) {
+    body:has(#beranda) header:first-of-type,
+    body:has(#beranda) header:first-of-type > div,
+    body:has(#beranda) header:first-of-type nav,
+    body:has(#beranda) header:first-of-type nav > div {
+        height: 72px !important;
+        min-height: 72px !important;
+        max-height: 72px !important;
+    }
+}
+
+
+/* =========================================================
+   KOSMANAGER-FIX-TAMPILAN-UTAMA-V2
+   Navbar ringkas, hero satu layar, navigasi aktif, scroll tepat
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 82px;
+}
+
+body:has(.navbar-utama) {
+    margin: 0;
+}
+
+.navbar-utama {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    padding: 0 !important;
+}
+
+.navbar-utama > div {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.navbar-utama nav {
+    height: 100%;
+    align-items: center;
+}
+
+.nav-tautan,
+.nav-tautan-aktif {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 3px;
+    border-bottom: 2px solid transparent;
+    color: #526158;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.nav-tautan:hover {
+    color: #145b46;
+}
+
+.nav-tautan-aktif {
+    color: #145b46;
+    font-weight: 700;
+    border-bottom-color: #145b46;
+}
+
+.hero-utama {
+    height: calc(100svh - 96px);
+    min-height: 0 !important;
+    max-height: 780px;
+    box-sizing: border-box;
+}
+
+.hero-isi {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.hero-judul {
+    font-size: clamp(44px, 4.4vw, 64px) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.045em !important;
+}
+
+.hero-deskripsi {
+    line-height: 1.55 !important;
+}
+
+.hero-ringkasan {
+    margin-top: 24px !important;
+    padding-top: 16px !important;
+}
+
+#kamar,
+#fasilitas,
+#cara-menyewa,
+#kontak {
+    scroll-margin-top: 82px !important;
+}
+
+@media (max-height: 820px) and (min-width: 769px) {
+    .hero-utama {
+        height: calc(100svh - 96px);
+    }
+
+    .hero-isi {
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .hero-judul {
+        font-size: clamp(42px, 4.2vw, 58px) !important;
+        margin-bottom: 14px !important;
+    }
+
+    .hero-isi > span {
+        margin-bottom: 14px !important;
+    }
+
+    .hero-deskripsi {
+        margin-bottom: 18px !important;
+        font-size: 15px !important;
+    }
+
+    .hero-ringkasan {
+        margin-top: 20px !important;
+        padding-top: 14px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-utama,
+    .navbar-utama > div {
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+    }
+
+    .hero-utama {
+        height: auto;
+        min-height: calc(100svh - 88px) !important;
+        max-height: none;
+    }
+
+    .hero-isi {
+        padding-top: 42px !important;
+        padding-bottom: 42px !important;
+    }
+
+    .hero-judul {
+        font-size: clamp(38px, 9vw, 52px) !important;
+    }
+
+    #kamar,
+    #fasilitas,
+    #cara-menyewa,
+    #kontak {
+        scroll-margin-top: 76px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .nav-tautan,
+    .nav-tautan-aktif {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   KOSMANAGER-SECTION-FIT-AND-SCROLL-FINAL
+   ===================================================== */
+
+/* NAVBAR DAN POSISI SCROLL */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+.navbar-utama {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+}
+
+.navbar-utama > div {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+}
+
+/* Target tidak diberi scroll-margin tambahan.
+   Offset 72px hanya berasal dari scroll-padding html. */
+#beranda,
+#kamar,
+#fasilitas,
+#cara-menyewa,
+#kontak {
+    scroll-margin-top: 0 !important;
+}
+
+/* HERO BERANDA */
+.hero-utama {
+    height: calc(100svh - 96px) !important;
+    min-height: 0 !important;
+    max-height: 820px;
+    box-sizing: border-box;
+}
+
+.hero-isi {
+    max-width: 730px;
+    padding-top: clamp(22px, 4vh, 48px) !important;
+    padding-bottom: clamp(22px, 4vh, 48px) !important;
+}
+
+.hero-judul {
+    font-size: clamp(40px, 4.2vw, 64px) !important;
+    line-height: 1.06 !important;
+    margin-bottom: 16px !important;
+}
+
+.hero-deskripsi {
+    margin-bottom: 20px !important;
+    line-height: 1.55 !important;
+}
+
+.hero-ringkasan {
+    margin-top: 22px !important;
+    padding-top: 14px !important;
+}
+
+/* DAFTAR KAMAR */
+#kamar {
+    padding-top: 24px !important;
+    padding-bottom: 30px !important;
+}
+
+#kamar > div:first-child {
+    margin-bottom: 20px !important;
+}
+
+#kamar .grid {
+    gap: 16px !important;
+}
+
+#kamar article > div:first-child {
+    height: 155px !important;
+}
+
+#kamar article > div:last-child {
+    padding: 14px !important;
+}
+
+#kamar article .mt-4 {
+    margin-top: 10px !important;
+}
+
+#kamar article .mt-5 {
+    margin-top: 12px !important;
+}
+
+/* FASILITAS */
+#fasilitas {
+    padding: 26px !important;
+}
+
+#fasilitas > div:first-child {
+    margin-bottom: 20px !important;
+}
+
+#fasilitas .grid {
+    gap: 12px !important;
+}
+
+#fasilitas .grid > div {
+    padding: 15px !important;
+}
+
+#fasilitas .grid > div > span {
+    width: 38px !important;
+    height: 38px !important;
+    margin-bottom: 10px !important;
+}
+
+/* CARA MENYEWA */
+#cara-menyewa {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+
+#cara-menyewa > div:first-child {
+    margin-bottom: 20px !important;
+}
+
+#cara-menyewa .grid {
+    gap: 14px !important;
+}
+
+#cara-menyewa article {
+    padding: 17px !important;
+}
+
+#cara-menyewa article > span {
+    width: 38px !important;
+    height: 38px !important;
+    margin-bottom: 12px !important;
+}
+
+#cara-menyewa article p {
+    margin-top: 8px !important;
+    line-height: 1.55 !important;
+}
+
+/* KONTAK */
+#kontak {
+    margin-top: 0 !important;
+    min-height: calc(100svh - 72px);
+    align-items: stretch;
+}
+
+#kontak > div {
+    padding: clamp(24px, 3vw, 42px) !important;
+}
+
+#kontak > img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px !important;
+    max-height: 720px;
+    object-fit: cover;
+}
+
+/* LAYAR LAPTOP PENDEK */
+@media (min-width: 769px) and (max-height: 850px) {
+    .hero-utama {
+        height: calc(100svh - 94px) !important;
+    }
+
+    .hero-isi {
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+    }
+
+    .hero-judul {
+        font-size: clamp(38px, 4vw, 56px) !important;
+        margin-bottom: 12px !important;
+    }
+
+    .hero-ringkasan {
+        margin-top: 16px !important;
+        padding-top: 12px !important;
+    }
+
+    #kamar {
+        padding-top: 18px !important;
+        padding-bottom: 20px !important;
+    }
+
+    #kamar article > div:first-child {
+        height: 135px !important;
+    }
+
+    #fasilitas {
+        padding: 20px !important;
+    }
+
+    #fasilitas .grid > div {
+        padding: 12px !important;
+    }
+
+    #cara-menyewa {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    #cara-menyewa article {
+        padding: 13px !important;
+    }
+
+    #kontak > img {
+        min-height: 360px !important;
+        max-height: calc(100svh - 100px);
+    }
+}
+
+/* TABLET DAN PONSEL */
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 68px;
+    }
+
+    .navbar-utama,
+    .navbar-utama > div {
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+    }
+
+    .hero-utama {
+        height: auto !important;
+        min-height: calc(100svh - 88px) !important;
+        max-height: none;
+    }
+
+    .hero-isi {
+        padding: 38px 24px !important;
+    }
+
+    .hero-judul {
+        font-size: clamp(36px, 9vw, 52px) !important;
+    }
+
+    #kamar {
+        padding-top: 28px !important;
+        padding-bottom: 30px !important;
+    }
+
+    #kamar article > div:first-child {
+        height: 190px !important;
+    }
+
+    #fasilitas {
+        padding: 20px !important;
+    }
+
+    #cara-menyewa {
+        padding-top: 30px !important;
+        padding-bottom: 30px !important;
+    }
+
+    #kontak {
+        min-height: 0;
+    }
+
+    #kontak > img {
+        height: 300px !important;
+        min-height: 300px !important;
+    }
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* KOSMANAGER-DETAIL-KAMAR-V1 */
+.tombol-detail-kamar {
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.tombol-detail-kamar svg {
+    transition: transform 250ms ease;
+}
+
+.tombol-detail-kamar:hover svg {
+    transform: translateX(4px);
+}
+
+#detailKamarModal img {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tombol-detail-kamar,
+    .tombol-detail-kamar svg {
+        transition: none !important;
+    }
+}
