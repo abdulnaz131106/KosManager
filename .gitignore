@@ -41,3 +41,7 @@ Thumbs.db
 /routes/*.backup*
 
 # Data penyewa belum dianonimkan untuk repositori publik
+
+# Hasil instalasi dan build demo GitHub Pages
+demo/node_modules/
+demo/dist/

@@ -1,0 +1,27 @@
+PAKET DEMO GITHUB PAGES KOSMANAGER
+
+Isi paket:
+- demo/: source React + Vite dari ZIP Figma Make
+- .github/workflows/deploy-pages.yml: workflow build dan deploy otomatis
+
+CARA PEMASANGAN DI WINDOWS:
+1. Ekstrak seluruh isi ZIP ini ke D:\KosManager.
+   Pastikan folder demo dan .github berada langsung di D:\KosManager.
+   Jika ditanya menggabungkan folder .github, pilih gabungkan. Jangan mengganti file Laravel yang sudah ada.
+2. Buka PowerShell:
+   Set-Location D:\KosManager
+3. Periksa file:
+   Test-Path .\demo\package.json
+   Test-Path .\.github\workflows\deploy-pages.yml
+   Keduanya harus True.
+4. Jalankan git status --short untuk memeriksa file baru.
+5. Setelah pemeriksaan, file demo dan workflow perlu di-commit dan di-push ke branch main.
+6. Di GitHub buka Settings > Pages > Build and deployment > Source, pilih GitHub Actions.
+7. Buka tab Actions, tunggu workflow "Deploy KosManager Demo to GitHub Pages" selesai dengan tanda hijau.
+8. Website demo akan tersedia di https://abdulnaz131106.github.io/KosManager/
+
+CATATAN:
+- Ini menerbitkan DEMO FRONTEND statis dari proyek Figma Make. Laravel/PHP/database tidak dijalankan oleh GitHub Pages.
+- Folder Laravel, .env, database XAMPP, dan konfigurasi Supabase tidak perlu diubah.
+- Data/interaksi pada demo adalah pratinjau sisi browser, bukan transaksi yang tersimpan ke database.
+- Jangan commit file .env, token, password, atau kunci API.

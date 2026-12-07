@@ -1,0 +1,10 @@
+{
+  "description": "Kelola penyewaan kos, kamar, penyewa, tagihan, dan pembayaran dalam satu platform untuk pemilik kos, dengan akses mandiri bagi penyewa.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
